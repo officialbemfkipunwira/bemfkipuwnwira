@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEM FKIP UNWIRA</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #415776;
+      --navy-light: #1a2744;
+      --gold: #c9a84c;
+      --gold-light: #e8d394;
+    }
+    body { font-family: 'DM Sans', sans-serif; }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .dark { --bg: #0a1628; --text: #f1f5f9; --card: #1a2744; --muted: #94a3b8; }
+    html { scroll-behavior: smooth; }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); }
+    .counter-value { font-variant-numeric: tabular-nums; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .float-anim { animation: float 3s ease-in-out infinite; }
+  </style>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0a1628', light: '#1a2744', 600: '#152238' },
+            gold: { DEFAULT: '#c9a84c', light: '#e8d394' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-white text-gray-900 dark:bg-navy dark:text-gray-100 transition-colors duration-300 pt-16">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white/95 dark:bg-navy/95 backdrop-blur-md border-b border-gray-100 dark:border-navy-light shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <a href="#beranda" class="font-display font-bold text-xl text-navy dark:text-white tracking-wide flex items-center gap-2">
+        <span class="text-gold">BEM FKIP</span> UNWIRA
+      </a>
+      <div class="hidden lg:flex items-center gap-6">
+        <a href="#beranda" class="text-sm font-medium hover:text-gold transition">Beranda</a>
+        <a href="#tentang" class="text-sm font-medium hover:text-gold transition">Tentang</a>
+        <a href="#program" class="text-sm font-medium hover:text-gold transition">Program Kerja</a>
+        <a href="#berita" class="text-sm font-medium hover:text-gold transition">Berita</a>
+        <a href="#galeri" class="text-sm font-medium hover:text-gold transition">Galeri</a>
+        <a href="#kontak" class="text-sm font-medium hover:text-gold transition">Kontak</a>
+        <button id="dark-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-navy-light transition" aria-label="Toggle dark mode">
+          <i data-lucide="moon" class="w-5 h-5 dark:hidden text-navy"></i>
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-gold"></i>
+        </button>
+      </div>
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-navy dark:text-white" aria-label="Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-navy border-t border-gray-100 dark:border-navy-light px-4 py-4 space-y-3 shadow-inner">
+      <a href="#beranda" class="block text-sm font-medium py-2 hover:text-gold">Beranda</a>
+      <a href="#tentang" class="block text-sm font-medium py-2 hover:text-gold">Tentang</a>
+      <a href="#program" class="block text-sm font-medium py-2 hover:text-gold">Program Kerja</a>
+      <a href="#berita" class="block text-sm font-medium py-2 hover:text-gold">Berita</a>
+      <a href="#galeri" class="block text-sm font-medium py-2 hover:text-gold">Galeri</a>
+      <a href="#kontak" class="block text-sm font-medium py-2 hover:text-gold">Kontak</a>
+      <button id="dark-toggle-mobile" class="w-full text-left text-sm font-medium py-2 text-gold">Ubah Mode Warna</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section (Disesuaikan agar aman di Google Sites iframe) -->
+    <section id="beranda" class="relative w-full min-h-[600px] flex items-center justify-center py-20 bg-navy overflow-hidden">
+      <img src="Rektorat.jpeg" class="absolute inset-0 w-full h-full object-cover opacity-20" loading="eager" alt="Kampus UNWIRA">
+      <div class="absolute inset-0 bg-gradient-to-b from-navy/50 via-navy/70 to-navy/90"></div>
+      <div class="relative z-10 flex flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto">
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl text-white font-bold leading-tight">
+          Mewujudkan Mahasiswa FKIP yang <span class="text-gold">Unggul, Adaptif, & Berintegritas</span>
+        </h1>
+        <p class="text-gray-300 mt-6 max-w-2xl text-base sm:text-lg leading-relaxed">
+          Wadah kolaborasi, penyalur aspirasi, dan pusat pengembangan potensi mahasiswa Fakultas Keguruan dan Ilmu Pendidikan, Universitas Katolik Widya Mandira.
+        </p>
+        <div class="flex flex-wrap gap-4 mt-8 justify-center">
+          <a href="#program" class="bg-gold text-navy px-6 py-3 rounded-xl font-semibold transition hover:bg-gold-light hover:scale-105 shadow-lg">Program Kerja</a>
+          <a href="#berita" class="px-6 py-3 rounded-xl font-semibold border-2 border-white/30 text-white hover:bg-white/10 transition">Berita Terbaru</a>
+          <a href="#volunteer" class="bg-white text-navy px-6 py-3 rounded-xl font-semibold transition hover:bg-gray-100 hover:scale-105 shadow-lg">Gabung Relawan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang BEM -->
+    <section id="tentang" class="py-20 bg-gray-50 dark:bg-navy-light/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center fade-in">
+          <div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy dark:text-white">Tentang BEM FKIP UNWIRA</h2>
+            <div class="w-16 h-1 bg-gold mt-3 rounded-full"></div>
+            <p class="mt-6 text-gray-600 dark:text-gray-300 leading-relaxed text-base">
+              Badan Eksekutif Mahasiswa (BEM) Fakultas Keguruan dan Ilmu Pendidikan Universitas Katolik Widya Mandira merupakan lembaga tertinggi kemahasiswaan di tingkat fakultas. 
+            </p>
+            <p class="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed text-base">
+              Kami berkomitmen menjadi motor penggerak aktif yang inklusif, responsif, dan inovatif dalam memfasilitasi kebutuhan akademik maupun non-akademik seluruh mahasiswa calon pendidik masa depan.
+            </p>
+            <a href="#program" class="inline-block mt-6 bg-navy text-white dark:bg-gold dark:text-navy px-5 py-2.5 rounded-xl font-semibold transition hover:scale-105 shadow-md">Eksplorasi Kegiatan</a>
+          </div>
+          <div class="relative">
+            <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-gold to-navy opacity-30 blur"></div>
+            <img src="pengurusbem.jpeg" class="relative rounded-2xl shadow-xl w-full h-80 object-cover" loading="lazy" alt="Kegiatan Mahasiswa">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sambutan Ketua -->
+    <section class="py-20 bg-white dark:bg-navy">
+      <div class="max-w-4xl mx-auto px-4 text-center fade-in">
+        <div class="relative w-32 h-32 mx-auto">
+          <img src="Ketua.jpeg" class="w-full h-full rounded-full object-cover shadow-lg border-4 border-gold" loading="lazy" alt="Ketua BEM">
+        </div>
+        <h3 class="font-display text-2xl font-bold mt-6 text-navy dark:text-white">Adrianus Lagaribu Panyat</h3>
+        <p class="text-gold font-semibold text-sm tracking-wider uppercase mt-1">Ketua Umum BEM FKIP UNWIRA Periode 2026/2027</p>
+        <span class="inline-block text-4xl text-gold font-serif mt-4">“</span>
+        <blockquote class="text-gray-600 dark:text-gray-300 italic text-base leading-relaxed max-w-2xl mx-auto -mt-4">
+          Pendidikan bukan sekadar aktivitas di dalam ruang kelas, melainkan tentang bagaimana kita bergerak bersama, memberikan kontribusi nyata, dan menjadi pelopor perubahan yang bermakna bagi masyarakat luas.
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Program Kerja -->
+    <section id="program" class="py-20 bg-gray-50 dark:bg-navy-light/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center fade-in">
+          <h2 class="font-display text-3xl font-bold text-navy dark:text-white">Program Kerja Unggulan</h2>
+          <p class="mt-2 text-gray-500 dark:text-gray-400 max-w-xl mx-auto">Fokus utama pergerakan kami untuk mendukung kreativitas dan pengabdian.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+          <!-- Kadiv 1 -->
+          <div class="bg-white dark:bg-navy-light/40 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-navy-light/80 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 fade-in">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-4"><i data-lucide="book-open" class="w-6 h-6 text-gold"></i></div>
+            <h4 class="font-semibold text-lg text-navy dark:text-white">Edukasi & Peningkatan Mutu</h4>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Penyelenggaraan seminar nasional, workshop keguruan, dan pelatihan media pembelajaran digital.</p>
+          </div>
+          <!-- Kadiv 2 -->
+          <div class="bg-white dark:bg-navy-light/40 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-navy-light/80 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 fade-in">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-4"><i data-lucide="heart-handshake" class="w-6 h-6 text-gold"></i></div>
+            <h4 class="font-semibold text-lg text-navy dark:text-white">FKIP Mengabdi</h4>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Aksi nyata pengabdian masyarakat berupa bimbingan belajar gratis di daerah pelosok.</p>
+          </div>
+          <!-- Kadiv 3 -->
+          <div class="bg-white dark:bg-navy-light/40 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-navy-light/80 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 fade-in">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-4"><i data-lucide="megaphone" class="w-6 h-6 text-gold"></i></div>
+            <h4 class="font-semibold text-lg text-navy dark:text-white">Layanan & Suara Mahasiswa</h4>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Jembatan advokasi fasilitas perkuliahan dan penyaluran aspirasi berkala ke pihak dekanat.</p>
+          </div>
+          <!-- Kadiv 4 -->
+          <div class="bg-white dark:bg-navy-light/40 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-navy-light/80 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 fade-in">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-4"><i data-lucide="palette" class="w-6 h-6 text-gold"></i></div>
+            <h4 class="font-semibold text-lg text-navy dark:text-white">Pentas Seni & Olahraga</h4>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Wadah penyaluran minat bakat melalui pekan olahraga dan festival seni antar program studi.</p>
+          </div>
+          <!-- Kadiv 5 -->
+          <div class="bg-white dark:bg-navy-light/40 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-navy-light/80 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 fade-in">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-4"><i data-lucide="radio" class="w-6 h-6 text-gold"></i></div>
+            <h4 class="font-semibold text-lg text-navy dark:text-white">Komunikasi & Informasi digital</h4>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Pengelolaan informasi terintegrasi terkait beasiswa, lomba nasional, dan publikasi internal.</p>
+          </div>
+          <!-- Kadiv 6 -->
+          <div class="bg-white dark:bg-navy-light/40 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-navy-light/80 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 fade-in">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-4"><i data-lucide="users" class="w-6 h-6 text-gold"></i></div>
+            <h4 class="font-semibold text-lg text-navy dark:text-white">Kaderisasi Pemimpin Pemuda</h4>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Latihan Kepemimpinan Manajemen Mahasiswa (LKMM) untuk mencetak organisator masa depan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Berita Terbaru -->
+    <section id="berita" class="py-20 bg-white dark:bg-navy">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center fade-in">
+          <h2 class="font-display text-3xl font-bold text-navy dark:text-white">Kabar & Berita Terkini</h2>
+          <p href="https://forms.gle/x7FC1VP3v9wGgU456" class="mt-2 text-gray-500 dark:text-gray-400">Ikuti terus perkembangan aktivitas terupdate di lingkungan FKIP.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+          <!-- Artikel 1 -->
+          <article class="bg-white dark:bg-navy-light/30 border border-gray-100 dark:border-navy-light rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 fade-in">
+            <img src="Berita1.jpeg" class="w-full h-48 object-cover" loading="lazy" alt="Pelantikan BEM">
+            <div class="p-5">
+              <span class="text-xs font-semibold text-gold tracking-wider uppercase">15 Juli 2026</span>
+              <h4 class="font-semibold text-lg mt-2 text-navy dark:text-white leading-snug">
+                <a href= "https://schoolar0.wordpress.com/2026/07/21/pelantikan/"_blank" class="text-navy dark:text-white hover:text-gold dark:hover:text-gold transition-colors duration-300">
+                  Pelantikan Pengurus Baru BEM FKIP Periode 2026/2027
+                </a>
+              </h4>
+              <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 line-clamp-2">Prosesi serah terima jabatan berjalan khidmat dan penuh harapan baru untuk kabinet kali ini...</p>
+            </div>
+          </article>
+          <!-- Artikel 2 -->
+          <article class="bg-white dark:bg-navy-light/30 border border-gray-100 dark:border-navy-light rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 fade-in">
+            <img src="Berita2.jpeg" class="w-full h-48 object-cover" loading="lazy" alt="Seminar Nasional">
+            <div class="p-5">
+              <span class="text-xs font-semibold text-gold tracking-wider uppercase">10 Juli 2026</span>
+              <h4 class="font-semibold text-lg mt-2 text-navy dark:text-white leading-snug">Sukses Gelar Seminar Nasional Pendidikan Digital</h4>
+              <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 line-clamp-2">Menghadirkan pemateri nasional guna membahas kesiapan calon guru menghadapi artificial intelligence...</p>
+            </div>
+          </article>
+          <!-- Artikel 3 -->
+          <article class="bg-white dark:bg-navy-light/30 border border-gray-100 dark:border-navy-light rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 fade-in">
+            <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?q=80&w=600" class="w-full h-48 object-cover" loading="lazy" alt="Prestasi">
+            <div class="p-5">
+              <span class="text-xs font-semibold text-gold tracking-wider uppercase">05 Juli 2026</span>
+              <h4 class="font-semibold text-lg mt-2 text-navy dark:text-white leading-snug">Delegasi Mahasiswa FKIP Sabet Juara Karya Tulis Ilmiah</h4>
+              <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 line-clamp-2">Prestasi gemilang diraih perwakilan mahasiswa prodi Matematika dalam ajang universitas tingkat nasional...</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistik Pencapaian -->
+    <section class="py-20 bg-navy text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center fade-in">
+          <h2 class="font-display text-3xl font-bold">BEM FKIP dalam Angka</h2>
+          <div class="w-12 h-1 bg-gold mx-auto mt-2 rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mt-12 text-center">
+          <div class="fade-in">
+            <p class="text-4xl font-bold counter-value text-gold" data-target="20">0</p>
+            <p class="mt-2 text-xs sm:text-sm text-gray-300 font-medium">Pengurus Aktif</p>
+          </div>
+          <div class="fade-in">
+            <p class="text-4xl font-bold counter-value text-gold" data-target="24">0</p>
+            <p class="mt-2 text-xs sm:text-sm text-gray-300 font-medium">Program Kerja</p>
+          </div>
+          <div class="fade-in">
+            <p class="text-4xl font-bold counter-value text-gold" data-target="2">0</p>
+            <p class="mt-2 text-xs sm:text-sm text-gray-300 font-medium">Kegiatan Terlaksana</p>
+          </div>
+          <div class="fade-in">
+            <p class="text-4xl font-bold counter-value text-gold" data-target="0">0</p>
+            <p class="mt-2 text-xs sm:text-sm text-gray-300 font-medium">Prestasi Mahasiswa</p>
+          </div>
+          <div class="fade-in">
+            <p class="text-4xl font-bold counter-value text-gold" data-target="1500">0</p>
+            <p class="mt-2 text-xs sm:text-sm text-gray-300 font-medium">Mahasiswa Aktif FKIP</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Relawan Section -->
+    <section id="volunteer" class="py-20 bg-gray-50 dark:bg-navy-light/20 text-center">
+      <div class="max-w-3xl mx-auto px-4 fade-in">
+        <h2 class="font-display text-3xl font-bold text-navy dark:text-white">Mari Berkolaborasi Bersama Kami!</h2>
+        <p class="mt-4 text-gray-600 dark:text-gray-300 text-base max-w-xl mx-auto leading-relaxed">
+          Ingin menambah relasi, melatih kepemimpinan, dan berkontribusi langsung? Bergabunglah sebagai relawan kepanitiaan di berbagai agenda besar BEM FKIP UNWIRA.
+        </p>
+        <a href="https://forms.gle/5yWBTvC99GFyDhUd8" target="_blank" rel="noopener noreferrer" class="inline-block mt-8 bg-gold text-navy px-8 py-3.5 rounded-xl font-bold transition hover:bg-gold-light hover:scale-105 shadow-lg">Daftar Relawan Sekarang</a>
+      </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="py-20 bg-white dark:bg-navy">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center fade-in">
+          <h2 class="font-display text-3xl font-bold text-navy dark:text-white">Galeri Kegiatan</h2>
+          <div class="w-12 h-1 bg-gold mx-auto mt-2 rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-12">
+          <img src="K1.jpeg" class="rounded-xl w-full h-48 md:h-56 object-cover hover:scale-[1.02] transition-transform duration-300 fade-in shadow-sm" loading="lazy" alt="Dokumentasi 1">
+          <img src="K2.jpeg" class="rounded-xl w-full h-48 md:h-56 object-cover hover:scale-[1.02] transition-transform duration-300 fade-in shadow-sm" loading="lazy" alt="Dokumentasi 2">
+          <img src="K3.jpeg" class="rounded-xl w-full h-48 md:h-56 object-cover hover:scale-[1.02] transition-transform duration-300 fade-in shadow-sm" loading="lazy" alt="Dokumentasi 3">
+          <img src="K4.jpeg" class="rounded-xl w-full h-48 md:h-56 object-cover hover:scale-[1.02] transition-transform duration-300 fade-in shadow-sm" loading="lazy" alt="Dokumentasi 4">
+          <img src="K5.jpeg" class="rounded-xl w-full h-48 md:h-56 object-cover hover:scale-[1.02] transition-transform duration-300 fade-in shadow-sm" loading="lazy" alt="Dokumentasi 5">
+          <img src="K6.jpeg" class="rounded-xl w-full h-48 md:h-56 object-cover hover:scale-[1.02] transition-transform duration-300 fade-in shadow-sm" loading="lazy" alt="Dokumentasi 6">
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="py-20 bg-gray-50 dark:bg-navy-light/20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center fade-in">
+          <h2 class="font-display text-3xl font-bold text-navy dark:text-white">Hubungi Kami</h2>
+          <p class="mt-2 text-gray-500 dark:text-gray-400">Punya pertanyaan atau ingin menyampaikan saran? Kirim pesan langsung di bawah ini.</p>
+        </div>
+        <form id="contact-form" class="mt-10 space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="c-name" class="text-sm font-medium block mb-1 text-gray-700 dark:text-gray-300">Nama Lengkap</label> 
+              <input id="c-name" name="name" type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-navy-light dark:bg-navy focus:ring-2 focus:ring-gold/50 outline-none transition">
+            </div>
+          <div>
+          <label for="c-email" class="text-sm font-medium block mb-1 text-gray-700 dark:text-gray-300">Alamat Email</label> 
+            <input id="c-email" name="email" type="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-navy-light dark:bg-navy focus:ring-2 focus:ring-gold/50 outline-none transition">
+          </div>
+            </div>
+          <div>
+            <label for="c-msg" class="text-sm font-medium block mb-1 text-gray-700 dark:text-gray-300">Isi Pesan Anda</label> 
+             <textarea id="c-msg" name="message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-navy-light dark:bg-navy focus:ring-2 focus:ring-gold/50 outline-none transition resize-none"></textarea>
+          </div>
+          <button type="submit" id="submit-btn" class="bg-navy text-white dark:bg-gold dark:text-navy px-8 py-3 rounded-xl font-semibold transition hover:scale-105 shadow-md">Kirim Pesan</button>
+  
+          <p id="form-success" class="hidden text-green-600 dark:text-green-400 text-sm font-medium mt-2">Pesan berhasil dikirim ke email BEM!</p>
+          <p id="form-error" class="hidden text-red-600 dark:text-red-400 text-sm font-medium mt-2">Gagal mengirim pesan, silakan coba lagi.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy border-t border-gray-800 py-12 text-gray-400 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10">
+        <div>
+          <h4 class="font-display text-white font-bold text-lg">BEM FKIP UNWIRA</h4>
+          <p class="mt-3 text-gray-400 leading-relaxed">
+            Jl. Jend. Achmad Yani No.50-52, Merdeka, Kec. Kota Lama, Kota Kupang, Nusa Tenggara Timur.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white tracking-wider uppercase text-xs">Akses Cepat</h4>
+          <div class="mt-3 space-y-2">
+            <a href="#tentang" class="block hover:text-gold transition">Tentang BEM</a> 
+            <a href="#program" class="block hover:text-gold transition">Program Kerja</a> 
+            <a href="#berita" class="block hover:text-gold transition">Berita Terkini</a> 
+            <a href="#galeri" class="block hover:text-gold transition">Galeri Kegiatan</a> 
+          </div>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white tracking-wider uppercase text-xs">Media Sosial Resmi</h4>
+          <div class="mt-3 flex gap-4">
+            <a href="#" class="hover:text-gold transition" aria-label="Instagram"><i data-lucide="instagram" class="w-5 h-5"></i></a> 
+            <a href="#" class="hover:text-gold transition" aria-label="Facebook"><i data-lucide="facebook" class="w-5 h-5"></i></a> 
+            <a href="#" class="hover:text-gold transition" aria-label="YouTube"><i data-lucide="youtube" class="w-5 h-5"></i></a> 
+            <a href="mailto:bemfkip@unwira.ac.id" class="hover:text-gold transition" aria-label="Mail"><i data-lucide="mail" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-10 pt-6 text-center text-xs text-gray-500">
+        <p>Copyright &copy; 2026 BEM FKIP UNWIRA. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top --> 
+  <button id="back-top" class="fixed bottom-20 right-5 z-40 w-11 h-11 rounded-full bg-gold text-navy shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:scale-110" aria-label="Back to top"> 
+    <i data-lucide="chevron-up" class="w-5 h-5"></i> 
+  </button> 
+  
+  <!-- Floating WhatsApp --> 
+  <a href="https://wa.me/6282350408984" target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-green-500 text-white shadow-lg flex items-center justify-center float-anim hover:scale-110 transition" aria-label="WhatsApp"> 
+    <i data-lucide="message-circle" class="w-6 h-6"></i> 
+  </a>
+
+  <script>
+    // Inisialisasi ikon Lucide
+    lucide.createIcons();
+
+    // Fungsi Dark mode
+    const html = document.documentElement;
+    function toggleDark() { 
+      html.classList.toggle('dark'); 
+      localStorage.setItem('dark', html.classList.contains('dark')); 
+    }
+    if (localStorage.getItem('dark') === 'true') html.classList.add('dark');
+    document.getElementById('dark-toggle').addEventListener('click', toggleDark);
+    document.getElementById('dark-toggle-mobile')?.addEventListener('click', toggleDark);
+
+    // Buka tutup menu mobile
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Tombol kembali ke atas (Back to top)
+    const backTop = document.getElementById('back-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) { backTop.classList.remove('opacity-0','pointer-events-none'); }
+      else { backTop.classList.add('opacity-0','pointer-events-none'); }
+    });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Efek animasi scroll halus (Fade In)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Animasi angka statistik ketika di-scroll
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const target = +el.dataset.target;
+          let current = 0;
+          const step = Math.ceil(target / 40);
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) { current = target; clearInterval(timer); }
+            el.textContent = current + '+';
+          }, 30);
+          counterObs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.counter-value').forEach(el => counterObs.observe(el));
+
+    // Validasi form kontak sederhana
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('form-success').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => document.getElementById('form-success').classList.add('hidden'), 4000);
+    });
+  </script>
+  <script>
+  const contactForm = document.getElementById('contact-form');
+  const EMAIL_BEM = "officialbemfkipunwira@gmail.com";
+
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.textContent = 'Mengirim...';
+    submitBtn.disabled = true;
+
+    const formData = new FormData(contactForm);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL_BEM}`, {
+        method: "POST",
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (response.ok) {
+        document.getElementById('form-success').classList.remove('hidden');
+        document.getElementById('form-error').classList.add('hidden');
+        contactForm.reset();
+      } else {
+        document.getElementById('form-error').classList.remove('hidden');
+      }
+    } catch (error) {
+      document.getElementById('form-error').classList.remove('hidden');
+    } finally {
+      submitBtn.textContent = 'Kirim Pesan';
+      submitBtn.disabled = false;
+      setTimeout(() => {
+        document.getElementById('form-success').classList.add('hidden');
+        document.getElementById('form-error').classList.add('hidden');
+      }, 5000);
+    }
+  });
+  </script>
+</body>
+</html>
